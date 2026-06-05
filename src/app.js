@@ -1,5 +1,6 @@
 // Orchestrator: wires central state to the components, keeps API/analytics
 // behaviour, and drives the redesigned, more guided UI.
+import { inject } from '@vercel/analytics';
 import { mount } from './dom.js';
 import { createStore } from './state.js';
 import { fetchGames, getFallbackGames } from './api.js';
@@ -10,6 +11,9 @@ import { eventCard } from './components/eventCard.js';
 import { costsDrawer } from './components/costsDrawer.js';
 import { resultsToolbar } from './components/resultsToolbar.js';
 import { stateView } from './components/stateView.js';
+
+// Initialize Vercel Web Analytics
+inject();
 
 // --- DOM references --------------------------------------------------------
 const tabsEl = document.getElementById('tabs');
