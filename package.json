@@ -1,0 +1,13 @@
+{
+  "name": "metabet-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KARGO MetaBet Feeds POC - static UI with a Vercel serverless API proxy.",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel deploy --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

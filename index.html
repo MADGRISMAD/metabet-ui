@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KARGO MetaBet Feeds</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+
+  <body>
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand">
+          <div class="logo">KARGO MetaBet Feeds</div>
+          <p class="tagline">Explore live sports feeds and estimate campaign cost.</p>
+        </div>
+        <div class="top-nav-actions">
+          <button id="costToggle" class="nav-btn" type="button">Cost reference</button>
+          <button id="helpToggle" class="nav-btn" type="button" aria-expanded="false">
+            How it works
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Onboarding / explanation for non-technical users -->
+      <section class="intro hidden" id="intro">
+        <ol class="intro-steps">
+          <li><strong>1. Pick a feed type.</strong> Display shows odds; CTV is for connected TV and does not include odds.</li>
+          <li><strong>2. Choose a sport or league</strong> and a date range to see scheduled events.</li>
+          <li><strong>3. Review availability per event</strong> and use the Cost Reference on the right to estimate pricing.</li>
+        </ol>
+      </section>
+
+      <!-- Filters -->
+      <section class="controls-panel">
+        <div class="control-group">
+          <label>Feed type</label>
+          <div class="tabs" id="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="display" role="tab">
+              Display
+              <span class="tab-hint">odds included</span>
+            </button>
+            <button class="tab-btn" data-tab="ctv" role="tab">
+              CTV
+              <span class="tab-hint">no odds</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="sportPickerMount">Sport / League</label>
+          <div id="sportPickerMount"></div>
+        </div>
+
+        <div class="control-group">
+          <label for="startDate">Start date</label>
+          <input type="datetime-local" id="startDate" />
+        </div>
+
+        <div class="control-group">
+          <label for="endDate">End date</label>
+          <input type="datetime-local" id="endDate" />
+        </div>
+
+        <div class="control-group btn-group">
+          <button id="fetchBtn" class="primary-btn">Refresh</button>
+        </div>
+      </section>
+
+      <!-- Results take the full width; the cost reference opens in a drawer. -->
+      <section class="results-panel">
+        <div id="toolbarMount"></div>
+        <div id="resultsArea" class="results-area"></div>
+      </section>
+    </main>
+
+    <!-- Always-visible access to the cost reference, regardless of scroll -->
+    <button id="costFab" class="cost-fab" type="button" aria-label="Open cost reference">
+      <span class="cost-fab-icon">$</span>
+      <span class="cost-fab-label">Cost reference</span>
+    </button>
+
+    <!-- Cost reference drawer mounts here -->
+    <div id="drawerMount"></div>
+
+    <!-- Vercel Web Analytics (no-op locally, active once deployed on Vercel) -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
